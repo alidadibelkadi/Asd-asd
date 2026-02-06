@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aythawyd?</title>
+    <style>
+        body {
+            background-color: white; /* White background as requested */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars when button gets huge */
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        #wah-btn {
+            background-color: #4CAF50; /* Green */
+            color: white;
+            font-weight: bold;
+        }
+
+        #la-btn {
+            background-color: #f44336; /* Red */
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Celebration Screen Styles */
+        #celebration {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cat-gif {
+            width: 300px;
+            height: auto;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .confetti-text {
+            font-size: 2.5rem;
+            color: #E91E63;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-screen">
+        <h1>Aythawyd?</h1>
+        <div class="button-container">
+            <button id="wah-btn">Wah</button>
+            <button id="la-btn">La</button>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q3eDExbWJqMHg3bWJqMHg3bWJqMHg3bWJqMHg3bWJqMHg3eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat" class="cat-gif">
+        <img src="https://media.giphy.com/media/chzz1FQgqhytWRDPjk/giphy.gif" alt="Celebration Cat" class="cat-gif">
+        <h2 class="confetti-text">Mabrouk! ❤️</h2>
+    </div>
+
+    <script>
+        const wahBtn = document.getElementById('wah-btn');
+        const laBtn = document.getElementById('la-btn');
+        const questionScreen = document.getElementById('question-screen');
+        const celebrationScreen = document.getElementById('celebration');
+
+        // Initial font size for the Wah button
+        let fontSize = 20;
+        let padding = 15;
+
+        // Function when clicking "La"
+        laBtn.addEventListener('click', () => {
+            // Increase size variables
+            fontSize += 15;
+            padding += 5;
+
+            // Apply new styles to Wah button
+            wahBtn.style.fontSize = fontSize + 'px';
+            wahBtn.style.padding = padding + 'px ' + (padding * 2) + 'px';
+
+            // Optional: Move the "La" button slightly so it feels like it's dodging (simple version)
+            // If you want it to move, uncomment the next line:
+            // laBtn.innerText = "Are you sure?"; 
+        });
+
+        // Function when clicking "Wah"
+        wahBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            celebrationScreen.style.display = 'flex';
+            
+            // Start a simple confetti effect (using emoji rain logic simpler for inline code)
+            startConfetti();
+        });
+
+        // Simple Emoji Confetti
+        function startConfetti() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerText = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-10px';
+                heart.style.fontSize = '24px';
+                heart.style.animation = 'fall 3s linear';
+                document.body.appendChild(heart);
+
+                // Clean up hearts after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }, 100);
+        }
+
+        // Add the CSS animation for the hearts
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fall {
+                to {
+                    transform: translateY(105vh);
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+    </script>
+</body>
+</html>
